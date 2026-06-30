@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Admin — Jeet Sports Academy</title>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="css/admin.css"/>
+</head>
+<body>
+
+<!-- ═══════════════ LOGIN SCREEN ═══════════════ -->
+<div id="loginScreen">
+  <div class="login-wrap">
+    <div class="login-card">
+      <div class="login-logo">JEET SPORTS <span>ADMIN</span></div>
+      <p class="login-sub">Academy Management Portal</p>
+      <div class="alert alert-err" id="loginErr" style="display:none">Incorrect username or password.</div>
+      <div class="fg"><label>Username</label><input id="lu" type="text" placeholder="admin" autocomplete="username"/></div>
+      <div class="fg"><label>Password</label><input id="lp" type="password" placeholder="••••••••" autocomplete="current-password"/></div>
+      <button class="btn-full" id="loginBtn" onclick="doLogin()">Sign In</button>
+      <p class="login-hint">Default: <strong>admin</strong> / <strong>academy2025</strong></p>
+      <a href="index.html" class="back-link">← Back to Website</a>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ ADMIN APP ═══════════════ -->
+<div id="adminApp" style="display:none">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sb-logo">
+      <div class="sb-logo-text">JEET SPORTS <span>ADMIN</span></div>
+      <small>Management Portal</small>
+    </div>
+    <nav class="sb-nav">
+      <button class="sb-btn active" data-panel="dashboard"><span class="ico">📊</span><span class="lbl">Dashboard</span></button>
+      <button class="sb-btn" data-panel="gallery"><span class="ico">🖼️</span><span class="lbl">Gallery</span></button>
+      <button class="sb-btn" data-panel="events"><span class="ico">📅</span><span class="lbl">Events</span></button>
+      <button class="sb-btn" data-panel="registrations"><span class="ico">📋</span><span class="lbl">Registrations</span></button>
+      <button class="sb-btn" data-panel="achievements"><span class="ico">🏅</span><span class="lbl">Achievements</span></button>
+      <button class="sb-btn" data-panel="messages"><span class="ico">✉️</span><span class="lbl">Messages</span></button>
+      <button class="sb-btn" data-panel="contactinfo"><span class="ico">📍</span><span class="lbl">Contact Info</span></button>
+      <button class="sb-btn" data-panel="settings"><span class="ico">⚙️</span><span class="lbl">Settings</span></button>
+    </nav>
+    <div class="sb-foot">
+      <a href="index.html" class="sb-back">← View Website</a>
+    </div>
+  </aside>
+
+  <!-- MAIN AREA -->
+  <div class="admin-main">
+
+    <!-- TOP BAR -->
+    <header class="topbar">
+      <button class="sidebar-toggle" id="sidebarToggle">☰</button>
+      <h1 class="topbar-title" id="topbarTitle">Dashboard</h1>
+      <div class="topbar-right">
+        <span class="topbar-clock" id="clock"></span>
+        <span class="topbar-badge" id="topbarUser">Admin</span>
+      </div>
+    </header>
+
+    <!-- PANELS CONTAINER -->
+    <div class="panels">
+
+      <!-- ── DASHBOARD ── -->
+      <section class="panel active" id="panel-dashboard">
+        <div class="stat-cards" id="statCards">
+          <div class="stat-card"><div class="sc-icon">📋</div><div class="sc-num" id="ds-reg">—</div><div class="sc-lbl">Registrations</div></div>
+          <div class="stat-card"><div class="sc-icon">📅</div><div class="sc-num" id="ds-ev">—</div><div class="sc-lbl">Events</div></div>
+          <div class="stat-card"><div class="sc-icon">🖼️</div><div class="sc-num" id="ds-ph">—</div><div class="sc-lbl">Gallery Photos</div></div>
+          <div class="stat-card"><div class="sc-icon">✉️</div><div class="sc-num" id="ds-msg">—</div><div class="sc-lbl">Messages</div></div>
+        </div>
+        <div class="card">
+          <div class="card-header"><h2>Recent Registrations</h2></div>
+          <div class="table-wrap">
+            <table class="data-table" id="dsRegTable">
+              <thead><tr><th>Name</th><th>Sport</th><th>Phone</th><th>Date</th><th>Status</th></tr></thead>
+              <tbody id="dsRegBody"></tbody>
+            </table>
+            <p class="empty-msg" id="dsRegEmpty">No registrations yet.</p>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header"><h2>Database Info</h2></div>
+          <p class="info-text">All data is stored in <strong>Supabase</strong> — a free PostgreSQL cloud database. Images are stored in Supabase Storage and served via CDN. Data is accessible from any device, anywhere.</p>
+          <div class="info-grid" id="dbInfo">
+            <div class="info-item"><div class="ii-label">Project URL</div><div class="ii-val" id="dbUrl">—</div></div>
+            <div class="info-item"><div class="ii-label">Storage Bucket</div><div class="ii-val">gallery (public)</div></div>
+            <div class="info-item"><div class="ii-label">Free Tier Limits</div><div class="ii-val">500 MB DB · 1 GB Storage · Unlimited reads</div></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── GALLERY ── -->
+      <section class="panel" id="panel-gallery">
+        <div class="card">
+          <div class="card-header"><h2>Upload Photos</h2></div>
+          <div class="form-row-2">
+            <div class="fg"><label>Category</label>
+              <select id="upCat">
+                <option>Training</option><option>Competition</option><option>Events</option><option>Achievements</option>
+              </select>
+            </div>
+            <div class="fg"><label>Caption (optional)</label><input id="upCap" placeholder="e.g. State Championship Finals 2024"/></div>
+          </div>
+          <div class="upload-zone" id="uploadZone">
+            <div class="uz-icon">📤</div>
+            <p>Click to choose photos — or drag &amp; drop here</p>
+            <small>JPG, PNG, WEBP · Multiple files allowed · Stored in Supabase</small>
+            <input type="file" id="fileInput" accept="image/*" multiple/>
+          </div>
+          <div class="upload-progress" id="upProgress" style="display:none">
+            <div class="up-text" id="upText">Uploading 0 / 0…</div>
+            <div class="prog-track"><div class="prog-bar" id="progBar"></div></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <h2>Gallery Photos <span class="count-badge" id="galCount">0</span></h2>
+            <div class="card-actions">
+              <select id="galFilter" onchange="filterAdminGallery()">
+                <option value="">All Categories</option>
+                <option>Training</option><option>Competition</option><option>Events</option><option>Achievements</option>
+              </select>
+            </div>
+          </div>
+          <div class="admin-gallery" id="adminGallery"></div>
+          <p class="empty-msg" id="galEmpty">No photos yet. Upload some above.</p>
+        </div>
+      </section>
+
+      <!-- ── EVENTS ── -->
+      <section class="panel" id="panel-events">
+        <div class="card">
+          <div class="card-header"><h2>Add New Event</h2></div>
+          <div class="form-row-2">
+            <div class="fg"><label>Event Title *</label><input id="evTitle" placeholder="State Badminton Open"/></div>
+            <div class="fg"><label>Date *</label><input type="date" id="evDate"/></div>
+          </div>
+          <div class="form-row-2">
+            <div class="fg"><label>Sport / Category</label><input id="evSport" placeholder="Badminton"/></div>
+            <div class="fg"><label>Venue</label><input id="evVenue" placeholder="Indoor Hall A"/></div>
+          </div>
+          <div class="fg"><label>Description</label><textarea id="evDesc" rows="3" placeholder="Event details, eligibility, prizes…"></textarea></div>
+          <button class="btn-action" onclick="addEvent()">Add Event</button>
+        </div>
+        <div class="card">
+          <div class="card-header"><h2>All Events <span class="count-badge" id="evCount">0</span></h2></div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead><tr><th>Date</th><th>Event</th><th>Sport</th><th>Venue</th><th>Action</th></tr></thead>
+              <tbody id="evBody"></tbody>
+            </table>
+            <p class="empty-msg" id="evEmpty">No events yet.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── REGISTRATIONS ── -->
+      <section class="panel" id="panel-registrations">
+        <div class="card">
+          <div class="card-header">
+            <h2>Enrollments <span class="count-badge" id="regCount">0</span></h2>
+            <div class="card-actions">
+              <select id="regStatusFilter" onchange="filterRegs()">
+                <option value="">All Status</option>
+                <option>Pending</option><option>Approved</option><option>Rejected</option>
+              </select>
+              <button class="btn-sm" onclick="exportCSV()">⬇ Export CSV</button>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead><tr><th>Name</th><th>Sport</th><th>Parent</th><th>Phone</th><th>Email</th><th>Date</th><th>Status</th><th>Actions</th></tr></thead>
+              <tbody id="regBody"></tbody>
+            </table>
+            <p class="empty-msg" id="regEmpty">No registrations yet.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── ACHIEVEMENTS ── -->
+      <section class="panel" id="panel-achievements">
+        <div class="card">
+          <div class="card-header"><h2>Add Achievement</h2></div>
+          <div class="form-row-2">
+            <div class="fg"><label>Title *</label><input id="acTitle" placeholder="National Championship Gold"/></div>
+            <div class="fg"><label>Year *</label><input type="number" id="acYear" placeholder="2025" min="2000" max="2099"/></div>
+          </div>
+          <div class="fg"><label>Description</label><textarea id="acDesc" rows="2" placeholder="Who achieved it, event details…"></textarea></div>
+          <div class="fg"><label>Badge Label</label><input id="acBadge" placeholder="🥇 Gold Medal"/></div>
+          <button class="btn-action" onclick="addAchievement()">Add Achievement</button>
+        </div>
+        <div class="card">
+          <div class="card-header"><h2>All Achievements</h2></div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead><tr><th>Year</th><th>Title</th><th>Badge</th><th>Type</th><th>Action</th></tr></thead>
+              <tbody id="acBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── MESSAGES ── -->
+      <section class="panel" id="panel-messages">
+        <div class="card">
+          <div class="card-header">
+            <h2>Contact Messages <span class="count-badge" id="msgCount">0</span></h2>
+            <div class="card-actions">
+              <button class="btn-sm danger" onclick="clearAllMsgs()">Clear All</button>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead><tr><th>Name</th><th>Email</th><th>Subject</th><th>Message</th><th>Date</th><th>Action</th></tr></thead>
+              <tbody id="msgBody"></tbody>
+            </table>
+            <p class="empty-msg" id="msgEmpty">No messages yet.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── CONTACT INFO ── -->
+      <section class="panel" id="panel-contactinfo">
+        <div class="card">
+          <div class="card-header"><h2>Edit Contact Information</h2></div>
+          <p class="info-text" style="margin-bottom:20px">Changes save to Supabase and update the public website instantly.</p>
+          <div class="form-row-2">
+            <div class="fg"><label>Academy Name</label><input id="ciName" placeholder="Champions Sports Academy"/></div>
+            <div class="fg"><label>Tagline / Eyebrow</label><input id="ciTag" placeholder="Est. 2008 · Nashik, Maharashtra"/></div>
+          </div>
+          <div class="form-row-2">
+            <div class="fg"><label>Address Line 1</label><input id="ciA1" placeholder="Gangapur Road"/></div>
+            <div class="fg"><label>Address Line 2 (City, PIN)</label><input id="ciA2" placeholder="Nashik, Maharashtra – 422 013"/></div>
+          </div>
+          <div class="form-row-2">
+            <div class="fg"><label>Primary Phone</label><input id="ciPh1" placeholder="+91 98765 43210"/></div>
+            <div class="fg"><label>Admissions Phone</label><input id="ciPh2" placeholder="+91 98765 43211"/></div>
+          </div>
+          <div class="form-row-2">
+            <div class="fg"><label>General Email</label><input id="ciEm1" placeholder="info@championsacademy.in"/></div>
+            <div class="fg"><label>Admissions Email</label><input id="ciEm2" placeholder="admissions@championsacademy.in"/></div>
+          </div>
+          <div class="fg"><label>Working Hours</label><input id="ciHrs" placeholder="Mon–Sat: 5:30 AM – 9 PM | Sun: 6 AM – 12 PM"/></div>
+          <div class="form-row-2">
+            <div class="fg"><label>Facebook URL</label><input id="ciFb" placeholder="https://facebook.com/…"/></div>
+            <div class="fg"><label>Instagram URL</label><input id="ciIg" placeholder="https://instagram.com/…"/></div>
+          </div>
+          <div class="fg"><label>YouTube URL</label><input id="ciYt" placeholder="https://youtube.com/…"/></div>
+          <div class="fg"><label>Google Maps Embed Code</label><textarea id="ciMap" rows="3" placeholder='&lt;iframe src="https://www.google.com/maps/embed?…"&gt;&lt;/iframe&gt;'></textarea></div>
+          <button class="btn-action" onclick="saveContactInfo()">Save Contact Info</button>
+        </div>
+      </section>
+
+      <!-- ── SETTINGS ── -->
+      <section class="panel" id="panel-settings">
+        <div class="card">
+          <div class="card-header"><h2>Change Admin Password</h2></div>
+          <div class="fg"><label>Current Password</label><input type="password" id="sCur"/></div>
+          <div class="fg"><label>New Password (min 8 chars)</label><input type="password" id="sNew"/></div>
+          <div class="fg"><label>Confirm New Password</label><input type="password" id="sCon"/></div>
+          <button class="btn-action" onclick="changePassword()">Update Password</button>
+        </div>
+        <div class="card danger-zone">
+          <div class="card-header"><h2>Danger Zone</h2></div>
+          <p class="info-text">These actions permanently delete data from the database and cannot be undone.</p>
+          <div class="danger-btns">
+            <button class="btn-danger" onclick="clearTable('registrations')">🗑 Clear All Registrations</button>
+            <button class="btn-danger" onclick="clearTable('messages')">🗑 Clear All Messages</button>
+            <button class="btn-danger" onclick="clearTable('gallery')">🗑 Clear All Gallery Photos</button>
+          </div>
+        </div>
+      </section>
+
+    </div><!-- /panels -->
+  </div><!-- /admin-main -->
+</div><!-- /adminApp -->
+
+<div id="toast"></div>
+
+<script src="js/config.js"></script>
+<script src="js/supabase.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>
